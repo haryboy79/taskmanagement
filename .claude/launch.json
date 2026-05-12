@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "PHP Dev Server (port 8001)",
+      "runtimeExecutable": "C:\\xampp\\php\\php.exe",
+      "runtimeArgs": ["-S", "localhost:8001", "-t", "D:\\Claude Code\\03 Webapps\\Task Management"],
+      "port": 8001
+    }
+  ]
+}
