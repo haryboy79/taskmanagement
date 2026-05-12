@@ -17,6 +17,40 @@ $stats = [
 ];
 ?>
 
+<?php if (!empty($dueSoon)): ?>
+<!-- Due-Soon Alert Banner -->
+<div id="dueSoonAlert" class="mb-6 p-4 bg-orange-50 dark:bg-orange-900/20 border border-orange-300 dark:border-orange-700 rounded-xl">
+    <div class="flex items-start justify-between gap-3">
+        <div class="flex-1">
+            <p class="font-semibold text-orange-800 dark:text-orange-300 text-sm">
+                ⚠ <?= __('task.due_soon') ?> — <?= count($dueSoon) ?> <?= __('task.due_soon_msg') ?>
+            </p>
+            <ul class="mt-2 space-y-1">
+                <?php foreach ($dueSoon as $dt): ?>
+                <li class="text-xs text-orange-700 dark:text-orange-400">
+                    • <?= htmlspecialchars($dt['title'], ENT_QUOTES, 'UTF-8') ?>
+                    <span class="text-orange-500 dark:text-orange-500">(<?= date('d M Y', strtotime($dt['due_date'])) ?>)</span>
+                </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+        <button onclick="dismissDueSoonAlert()"
+                class="flex-shrink-0 text-orange-500 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-200 transition-colors text-lg leading-none font-bold"
+                aria-label="Dismiss">✕</button>
+    </div>
+</div>
+<script>
+    if (sessionStorage.getItem('dueSoonDismissed')) {
+        var el = document.getElementById('dueSoonAlert');
+        if (el) el.remove();
+    }
+    function dismissDueSoonAlert() {
+        sessionStorage.setItem('dueSoonDismissed', '1');
+        document.getElementById('dueSoonAlert').remove();
+    }
+</script>
+<?php endif; ?>
+
 <!-- Welcome Header -->
 <div class="mb-8">
     <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">

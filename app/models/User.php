@@ -70,4 +70,36 @@ class User extends Model
     {
         return password_verify($plain, $hash);
     }
+
+    /** All non-deleted users ordered by newest first. */
+    public function findAll(): array
+    {
+        return $this->fetchAll(
+            'SELECT id, full_name, email, whatsapp, role, created_at
+             FROM users
+             WHERE deleted_at IS NULL
+             ORDER BY created_at DESC'
+        );
+    }
+
+    public function updateRole(int $id, string $role): int
+    {
+        if (!in_array($role, ['admin', 'team', 'client'], true)) {
+            return 0;
+        }
+        return $this->update('users',
+            ['role' => $role, 'updated_at' => date('Y-m-d H:i:s')],
+            'id = ? AND deleted_at IS NULL',
+            [$id]
+        );
+    }
+
+    public function softDelete(int $id): int
+    {
+        return $this->update('users',
+            ['deleted_at' => date('Y-m-d H:i:s')],
+            'id = ? AND deleted_at IS NULL',
+            [$id]
+        );
+    }
 }

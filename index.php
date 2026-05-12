@@ -38,6 +38,8 @@ require_once ROOT_PATH . '/app/models/Task.php';
 require_once ROOT_PATH . '/app/controllers/AuthController.php';
 require_once ROOT_PATH . '/app/controllers/DashboardController.php';
 require_once ROOT_PATH . '/app/controllers/ProfileController.php';
+require_once ROOT_PATH . '/app/controllers/TaskController.php';
+require_once ROOT_PATH . '/app/controllers/UserController.php';
 
 // ---- Dispatch request to router ----------------------------
 $router = new Router();

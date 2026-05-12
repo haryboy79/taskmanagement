@@ -36,6 +36,21 @@ class Router
 
         // Language switch
         $this->add('GET',  'lang/{code}',        'ProfileController',   'switchLang');
+
+        // Tasks — 'tasks/create' MUST come before 'tasks/{id}/...' to avoid capture conflict
+        $this->add('GET',  'tasks',              'TaskController',      'index');
+        $this->add('GET',  'tasks/create',       'TaskController',      'create');
+        $this->add('POST', 'tasks/create',       'TaskController',      'store');
+        $this->add('GET',  'tasks/{id}/edit',    'TaskController',      'edit');
+        $this->add('POST', 'tasks/{id}/edit',    'TaskController',      'update');
+        $this->add('POST', 'tasks/{id}/delete',  'TaskController',      'destroy');
+        $this->add('POST', 'tasks/{id}/status',  'TaskController',      'updateStatus');
+
+        // Users (admin only)
+        $this->add('GET',  'users',              'UserController',      'index');
+        $this->add('GET',  'users/{id}/edit',    'UserController',      'edit');
+        $this->add('POST', 'users/{id}/edit',    'UserController',      'update');
+        $this->add('POST', 'users/{id}/delete',  'UserController',      'destroy');
     }
 
     private function add(string $method, string $pattern, string $controller, string $action): void

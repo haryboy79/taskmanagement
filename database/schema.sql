@@ -68,21 +68,21 @@ INSERT INTO `users` (`full_name`, `email`, `password`, `whatsapp`, `role`) VALUE
 (
     'System Administrator',
     'admin@taskmanagement.com',
-    '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIVFlYg7B/U1/oS',
+    '$2y$10$tFgaJxLcSSSk7c6Ntf6h6eMi8MjTXVXOG6/ffDU4o4IcYn3gnlL5W',
     '+601154272790',
     'admin'
 ),
 (
     'Team Member One',
     'team@taskmanagement.com',
-    '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIVFlYg7B/U1/oS',
+    '$2y$10$tFgaJxLcSSSk7c6Ntf6h6eMi8MjTXVXOG6/ffDU4o4IcYn3gnlL5W',
     '+60123456789',
     'team'
 ),
 (
     'Sample Client',
     'client@taskmanagement.com',
-    '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIVFlYg7B/U1/oS',
+    '$2y$10$tFgaJxLcSSSk7c6Ntf6h6eMi8MjTXVXOG6/ffDU4o4IcYn3gnlL5W',
     '+60198765432',
     'client'
 );

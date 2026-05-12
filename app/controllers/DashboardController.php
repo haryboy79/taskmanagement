@@ -25,7 +25,9 @@ class DashboardController extends Controller
             $recent = $this->task->recentByUser($userId, 5);
         }
 
+        $dueSoon = $this->task->getDueSoon($role === 'admin' ? 0 : (int)$authUser['id'], 3);
+
         $flash = $this->getFlash();
-        $this->render('dashboard/index', compact('authUser', 'stats', 'recent', 'flash'));
+        $this->render('dashboard/index', compact('authUser', 'stats', 'recent', 'flash', 'dueSoon'));
     }
 }

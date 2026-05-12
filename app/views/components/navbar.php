@@ -20,6 +20,18 @@ $basePath    = rtrim(BASE_URL, '/');
                    class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors">
                     <?= __('nav.dashboard') ?>
                 </a>
+                <a href="<?= $basePath ?>/tasks"
+                   data-nav-path="<?= $basePath ?>/tasks"
+                   class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors">
+                    <?= __('nav.tasks') ?>
+                </a>
+                <?php if (Auth::role() === 'admin'): ?>
+                <a href="<?= $basePath ?>/users"
+                   data-nav-path="<?= $basePath ?>/users"
+                   class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors">
+                    <?= __('nav.users') ?>
+                </a>
+                <?php endif; ?>
                 <a href="<?= $basePath ?>/profile"
                    data-nav-path="<?= $basePath ?>/profile"
                    class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors">
@@ -135,6 +147,16 @@ $basePath    = rtrim(BASE_URL, '/');
                class="flex items-center px-3 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                 <?= __('nav.dashboard') ?>
             </a>
+            <a href="<?= $basePath ?>/tasks"
+               class="flex items-center px-3 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <?= __('nav.tasks') ?>
+            </a>
+            <?php if (Auth::role() === 'admin'): ?>
+            <a href="<?= $basePath ?>/users"
+               class="flex items-center px-3 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <?= __('nav.users') ?>
+            </a>
+            <?php endif; ?>
             <a href="<?= $basePath ?>/profile"
                class="flex items-center px-3 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                 <?= __('nav.profile') ?>
