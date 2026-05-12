@@ -1,0 +1,92 @@
+/* ============================================================
+   Task Management — Custom Styles
+   Tailwind CDN handles all utility classes.
+   This file adds only what Tailwind cannot cover.
+   ============================================================ */
+
+/* Smooth transitions for dark/light mode switching */
+*,
+*::before,
+*::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 200ms;
+    transition-timing-function: ease-in-out;
+}
+
+/* Exception: disable transition on elements that shouldn't animate */
+button,
+a,
+input,
+select,
+textarea {
+    transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background-color: #6366f1;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: #4f46e5;
+}
+
+/* Remove number input arrows */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Focus ring consistency across browsers */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+/* Prevent layout shift from scrollbar appearing */
+html {
+    scrollbar-gutter: stable;
+}
+
+/* Password toggle button — no transition flicker */
+[data-toggle-password] {
+    transition: color 150ms ease;
+}
+
+/* Alert animation */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+[role="alert"] {
+    animation: slideDown 0.25s ease-out;
+}
+
+/* Active nav link indicator */
+.nav-active {
+    color: #6366f1 !important;
+    font-weight: 600;
+}
+
+/* Stat card hover lift */
+.stat-card {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.15);
+}

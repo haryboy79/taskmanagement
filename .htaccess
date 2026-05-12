@@ -1,0 +1,34 @@
+# ============================================================
+# Task Management — Apache URL Rewriting & Security
+# ============================================================
+
+Options -Indexes
+
+# ---- Security: deny direct access to sensitive directories --
+RewriteEngine On
+RewriteRule ^config(/.*)?$   - [F,L]
+RewriteRule ^core(/.*)?$     - [F,L]
+RewriteRule ^app(/.*)?$      - [F,L]
+RewriteRule ^lang(/.*)?$     - [F,L]
+RewriteRule ^database(/.*)?$ - [F,L]
+
+# ---- Front Controller Routing -------------------------------
+# Pass all requests (that are not real files/dirs) to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+# ---- Security Headers ---------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ---- PHP Settings (if allowed by host) ----------------------
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_value session.cookie_httponly 1
+    php_value session.use_strict_mode 1
+</IfModule>

@@ -1,0 +1,43 @@
+name: Deploy to Shared Hosting
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: FTP Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Full history for accurate change detection
+
+      - name: Deploy via FTP/FTPS
+        uses: SamKirkland/FTP-Deploy-Action@4.3.2
+        with:
+          server:     ${{ secrets.FTP_HOST }}
+          username:   ${{ secrets.FTP_USER }}
+          password:   ${{ secrets.FTP_PASS }}
+          protocol:   ${{ secrets.FTP_PROTOCOL }}    # ftps
+          server-dir: ${{ secrets.FTP_DIR }}          # /  or  /public_html/
+          local-dir:  ./
+
+          # Files and folders to NEVER upload
+          exclude: |
+            **/.git/**
+            **/.github/**
+            **/.claude/**
+            **/uploads/**
+            **/config/config.php
+            **/.gitignore
+            **/node_modules/**
+            **/.env
+            **/README.md
+
+          log-level: standard
+          state-name: .ftp-deploy-sync-state.json
+          dry-run: false

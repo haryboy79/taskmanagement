@@ -1,0 +1,16 @@
+# Environment-specific config — never commit production credentials
+config/config.php
+
+# User uploads — store locally only
+uploads/*
+!uploads/.gitkeep
+
+# FTP deploy state file
+.ftp-deploy-sync-state.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
